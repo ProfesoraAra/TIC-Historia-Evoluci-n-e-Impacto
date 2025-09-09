@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIC: Historia, Evolución e Impacto - Universidad Rosario Castellanos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 2.5rem;
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 9999px;
+            background-color: #EE9B00;
+            border: 3px solid #005F73;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 0.5rem;
+            top: 0.25rem;
+            bottom: -0.25rem;
+            width: 3px;
+            background-color: #94D2BD;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-[#005F73] text-white p-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-black mb-2">Tecnologías de la Información y la Comunicación</h1>
+        <p class="text-xl md:text-2xl font-light">Historia, Evolución e Impacto</p>
+        <p class="text-md mt-4 opacity-80">Material didáctico para la Licenciatura en TIC, Docente Lic. Araceli Moreno del Castillo</p>
+        <p class="text-lg font-bold">Universidad Nacional Rosario Castellanos</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-[#005F73] mb-4 text-center">El Viaje de las TIC: De la Idea a la Interconexión Global</h2>
+            <p class="text-lg text-center max-w-4xl mx-auto text-slate-600">
+                Las Tecnologías de la Información y la Comunicación (TIC) han transformado radicalmente la sociedad. Lo que comenzó con inventos para superar la distancia, hoy es un ecosistema digital global que define cómo vivimos, trabajamos y nos relacionamos. Esta línea de tiempo explora los hitos clave de esta revolución tecnológica.
+            </p>
+        </section>
+
+        <section class="relative mb-12">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#0A9396]">
+                    <span class="text-sm font-bold text-[#0A9396]">LOS CIMIENTOS (HASTA EL SIGLO XIX)</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-2">Precursores de la Comunicación</h3>
+                    <p class="text-slate-600">Antes de la era digital, inventos revolucionarios sentaron las bases para la comunicación a larga distancia y el cómputo. El telégrafo (1837) permitió la transmisión instantánea de mensajes y el teléfono (1876) transmitió la voz humana, rompiendo las barreras geográficas y dando pie a las telecomunicaciones modernas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#0A9396]">
+                    <span class="text-sm font-bold text-[#0A9396]">EL AMANECER DE LA COMPUTACIÓN (1940 - 1960)</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-2">Nacen las Primeras Computadoras</h3>
+                    <p class="text-slate-600">La invención del transistor en 1947 y el desarrollo de las primeras computadoras programables como la ENIAC marcaron un punto de inflexión. Estas máquinas, enormes y complejas, dieron origen a la computación moderna y a la legendaria Ley de Moore, que predijo el crecimiento exponencial de la capacidad de los procesadores.</p>
+                    <div class="mt-6">
+                        <h4 class="text-lg font-bold text-center mb-2 text-[#005F73]">Crecimiento Predicho por la Ley de Moore</h4>
+                        <div class="chart-container">
+                            <canvas id="mooreLawChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#94D2BD]">
+                    <span class="text-sm font-bold text-[#94D2BD]">LA REVOLUCIÓN DEL COMPUTADOR PERSONAL (1970 - 1980)</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-2">El Poder Llega al Escritorio</h3>
+                    <p class="text-slate-600">La creación del microprocesador democratizó la tecnología. Empresas como Apple y Microsoft llevaron la computación a los hogares y oficinas con el Apple II y el IBM PC. Nació el concepto de software de consumo y se establecieron los protocolos TCP/IP, mismos que se volvieron pilares en lo que hoy dia es Internet.</p>
+                     <div class="mt-6">
+                        <h4 class="text-lg font-bold text-center mb-2 text-[#005F73]">Adopción de PCs en la Década</h4>
+                        <div class="chart-container h-64 md:h-72">
+                            <canvas id="pcAdoptionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#E9D8A6]">
+                    <span class="text-sm font-bold text-[#E9D8A6]">LA EXPLOSIÓN DE LA WORLD WIDE WEB (1990)</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-2">Navegando un Nuevo Mundo Digital</h3>
+                    <p class="text-slate-600">En 1991, Tim Berners-Lee presentó la World Wide Web, transformando Internet de una red académica a una plataforma global de información accesible para todos, con la inclusión y desarrollo de HTML. La aparición de los navegadores web y los motores de búsqueda como Google desató un crecimiento sin precedentes en el número de sitios web y en el acceso al conocimiento, a lo que posteriormente se anexarían más técnologías que hoy conforman la WEB.</p>
+                    <div class="mt-6">
+                        <h4 class="text-lg font-bold text-center mb-2 text-[#005F73]">Crecimiento de Sitios Web (1991-2001)</h4>
+                        <div class="chart-container">
+                            <canvas id="webGrowthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#EE9B00]">
+                    <span class="text-sm font-bold text-[#EE9B00]">LA ERA MÓVIL Y SOCIAL (2000 - 2010)</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-2">Conectividad en la Palma de la Mano</h3>
+                    <p class="text-slate-600">El lanzamiento del iPhone en 2007 redefinió la telefonía y popularizó las aplicaciones móviles. Simultáneamente, plataformas como Facebook, Twitter y YouTube crearon nuevas formas de interacción social y consumo de contenido. El Cloud Computing comenzó a ofrecer servicios de almacenamiento y procesamiento a gran escala, impulsando esta nueva era.</p>
+                     <div class="mt-6">
+                        <h4 class="text-lg font-bold text-center mb-2 text-[#005F73]">Usuarios Activos de Redes Sociales (2010)</h4>
+                        <div class="chart-container">
+                            <canvas id="socialMediaChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#CA6702]">
+                    <span class="text-sm font-bold text-[#CA6702]">INTELIGENCIA ARTIFICIAL E HIPERCONECTIVIDAD (2020 - PRESENTE)</span>
+                    <h3 class="text-2xl font-bold mt-1 mb-2">El Futuro es Ahora</h3>
+                    <p class="text-slate-600">Vivimos en la era de la Inteligencia Artificial (IA), el Internet de las Cosas (IoT) y las redes 5G. Estas tecnologías no solo optimizan industrias, sino que están redefiniendo la creatividad, la automatización y la forma en que interactuamos con el mundo físico y digital. La sinergia entre ellas promete una transformación aún más profunda.</p>
+                    <div class="mt-6">
+                        <h4 class="text-lg font-bold text-center mb-2 text-[#005F73]">Sinergia de Tecnologías Emergentes</h4>
+                        <div class="p-4 bg-slate-100 rounded-lg">
+                            <div class="flex flex-col md:flex-row items-center justify-center text-center space-y-4 md:space-y-0 md:space-x-4">
+                                <div class="p-4 bg-[#E9D8A6] rounded-lg shadow w-48">
+                                    <div class="text-4xl">🤖</div>
+                                    <div class="font-bold text-[#CA6702]">IA & Machine Learning</div>
+                                </div>
+                                <div class="text-2xl font-bold text-[#0A9396]">+</div>
+                                <div class="p-4 bg-[#94D2BD] rounded-lg shadow w-48">
+                                    <div class="text-4xl">🌐</div>
+                                    <div class="font-bold text-[#005F73]">Internet de las Cosas (IoT)</div>
+                                </div>
+                                <div class="text-2xl font-bold text-[#0A9396]">+</div>
+                                <div class="p-4 bg-[#0A9396] rounded-lg shadow w-48">
+                                    <div class="text-4xl">📶</div>
+                                    <div class="font-bold text-white">Redes 5G</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-[#005F73] mb-6 text-center">Impacto Global de las TIC en Cifras</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-center mb-4 text-[#005F73]">Penetración de Internet por Región</h3>
+                    <p class="text-slate-600 text-center mb-4">El acceso a Internet varía significativamente en el mundo, evidenciando una brecha digital que aún persiste, sobre todo en comunidades rurales. Europa y América del Norte lideran en conectividad.</p>
+                    <div class="chart-container">
+                        <canvas id="internetPenetrationChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-center mb-4 text-[#005F73]">Dispositivos Conectados a Nivel Mundial</h3>
+                     <p class="text-slate-600 text-center mb-4">El número de dispositivos conectados supera con creces a la población mundial, impulsado por el auge del IoT y los dispositivos móviles.</p>
+                    <div class="text-center py-16">
+                        <div class="text-6xl font-black text-[#EE9B00]">50+ Mil Millones</div>
+                        <div class="text-xl font-bold text-slate-700 mt-2">Dispositivos Conectados Estimados</div>
+                        <p class="text-slate-500 mt-2">(Fuente: Statista, proyecciones)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2 class="text-3xl font-bold text-[#005F73] mb-4 text-center">Recursos Adicionales y Consulta</h2>
+             <div class="bg-white p-6 rounded-lg shadow-md max-w-4xl mx-auto">
+                <p class="text-lg text-slate-700 mb-4">Para profundizar en los temas presentados, se recomienda a los estudiantes consultar las siguientes fuentes académicas y de referencia:</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><a href="https://www.internetsociety.org/internet/history-internet/brief-history-internet/" target="_blank" class="text-[#0A9396] hover:text-[#EE9B00] underline font-semibold">Internet Society: A Brief History of the Internet</a></li>
+                    <li><a href="https://www.computerhistory.org/timeline/computers/" target="_blank" class="text-[#0A9396] hover:text-[#EE9B00] underline font-semibold">Computer History Museum: Timeline of Computer History</a></li>
+                    <li><a href="https://www.itu.int/en/ITU-D/Statistics/Pages/stat/default.aspx" target="_blank" class="text-[#0A9396] hover:text-[#EE9B00] underline font-semibold">Unión Internacional de Telecomunicaciones (ITU): Datos y Estadísticas</a></li>
+                     <li><a href="https://es.statista.com/" target="_blank" class="text-[#0A9396] hover:text-[#EE9B00] underline font-semibold">Statista: El portal de estadísticas para datos de mercado</a></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-[#005F73] text-white mt-12 p-6 text-center">
+        <p>&copy; 2025 Universidad Nacional Rosario Castellanos. Ciudad de México.</p>
+        <p class="text-sm opacity-80">Material desarrollado para fines educativos.</p>
+    </footer>
+
+    <script>
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        };
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const commonChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        const colors = {
+            blueDark: '#005F73',
+            blueMid: '#0A9396',
+            teal: '#94D2BD',
+            sand: '#E9D8A6',
+            orange: '#EE9B00',
+            orangeDark: '#CA6702'
+        };
+
+        new Chart(document.getElementById('mooreLawChart'), {
+            type: 'line',
+            data: {
+                labels: ['1971', '1980', '1990', '2000', '2010', '2020'],
+                datasets: [{
+                    label: 'Transistores por CPU (escala log)',
+                    data: [2300, 29000, 1200000, 42000000, 1300000000, 50000000000],
+                    borderColor: colors.orange,
+                    backgroundColor: 'rgba(238, 155, 0, 0.2)',
+                    fill: true,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        ticks: {
+                           callback: function (value, index, values) {
+                                return Number(value.toString()).toExponential()
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('pcAdoptionChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Empresas y Gobierno', 'Hogares', 'Educación'],
+                datasets: [{
+                    label: 'Adopción de PC en los 80s',
+                    data: [65, 25, 10],
+                    backgroundColor: [colors.blueDark, colors.teal, colors.sand],
+                    hoverOffset: 4
+                }]
+            },
+            options: { ...commonChartOptions }
+        });
+
+        new Chart(document.getElementById('webGrowthChart'), {
+            type: 'bar',
+            data: {
+                labels: ['1991', '1994', '1997', '2001'],
+                datasets: [{
+                    label: 'Número de Sitios Web',
+                    data: [1, 2738, 1000000, 30000000],
+                    backgroundColor: colors.blueMid,
+                    borderColor: colors.blueDark,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                 scales: {
+                    y: {
+                        type: 'logarithmic',
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('socialMediaChart'), {
+            type: 'bubble',
+            data: {
+                datasets: [{
+                    label: 'Facebook',
+                    data: [{x: 20, y: 30, r: 35}],
+                    backgroundColor: 'rgba(10, 147, 150, 0.7)'
+                },{
+                    label: 'Twitter',
+                    data: [{x: 40, y: 15, r: 15}],
+                    backgroundColor: 'rgba(148, 210, 189, 0.7)'
+                },{
+                    label: 'YouTube',
+                    data: [{x: 60, y: 25, r: 25}],
+                    backgroundColor: 'rgba(238, 155, 0, 0.7)'
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                 scales: {
+                    x: { display: false },
+                    y: { display: false }
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('internetPenetrationChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Norteamérica', 'Europa', ['América Latina', 'y Caribe'], 'Asia', 'África'].map(wrapLabel),
+                datasets: [{
+                    label: '% de Población Conectada',
+                    data: [93, 89, 78, 67, 43],
+                    backgroundColor: [colors.blueDark, colors.blueMid, colors.teal, colors.sand, colors.orange],
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                indexAxis: 'y',
+                plugins: {
+                    legend: {
+                        display: false,
+                    },
+                    tooltip: {
+                         callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
